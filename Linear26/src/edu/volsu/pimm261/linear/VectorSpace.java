@@ -192,9 +192,11 @@ public boolean isZero() {
 				return result;
 			}
 //TODO Проверить, все ли координаты вектора неотрицательны, Татаров Никита
-			public <U extends T & Comparable<T>> boolean isNonNegative() {
-	for (T c : components) {
-		if (((U) c).compareTo(c.getZero()) < 0) return false;
+		// не работает с комплексными 
+public static <T extends IField<T> & Comparable<T>> boolean isNonNegative(VectorSpace<T> v) {
+	for (int i = 0; i < v.getDimension(); i++) {
+		T z = v.getAt(0).getZero();
+		if (v.getAt(i).compareTo(z) < 0) return false;
 	}
 	return true;
 }
@@ -242,35 +244,43 @@ public boolean isZero() {
 	//TODO Найти первую ненулевую координату вектора, начиная с номера i
 	//Горох Алексей
 	public Integer firstNotZeroCoordSinceNumberI(int i){
-		if (i < 1) i = 1;                      // координаты нумеруются с 1
-		for (int k = i - 1; k < dimension; k++) {  // k — индекс с 0
-			T comp = components.get(k);
-			if (!comp.equals(comp.getZero())) {
-				return k + 1;                  // вернуть номер с 1
-			}
+		if (i < 0) i = 0;                      // координаты нумеруются с 0
+		for (int k = i; k < dimension; k++) {  // k — индекс с 0
+			//T comp = components.get(k);
+			//if (!comp.equals(comp.getZero())) {
+			if (this.getAt(k).isZero())
+				return k;                  // вернуть номер с 0
 		}
 		return -1;
 	}
 	// Вариант Б, где возвращаем не позицию, А само ненулевое значение
-	public T firstNotZeroCoordValueSinceNumberI(int i) {
-		if (i < 1) i = 1;
-		for (int k = i - 1; k < dimension; k++) {
-			T comp = components.get(k);
-			if (!comp.equals(comp.getZero())) {
-				return comp;
-			}
-		}
-		return null;
-	}
+//	public T firstNotZeroCoordValueSinceNumberI(int i) {
+//		if (i < 1) i = 1;
+//		for (int k = i - 1; k < dimension; k++) {
+//			T comp = components.get(kpublic T firstNotZeroCoordValueSinceNumberI(int i) {
+//	if (i < 1) i = 1;
+//	for (int k = i - 1; k < dimension; k++) {
+//		T comp = components.get(k);
+//		if (!comp.equals(comp.getZero())) {
+//			return comp;
+//		}
+//	}
+//	return null;
+//});
+//			if (!comp.equals(comp.getZero())) {
+//				return comp;
+//			}
+//		}
+//		return null;
+//	}
 	
-		//TODO Проверка двух векторов на навенство
-		//TODO Получить из данного вектора новый вектор с переставленными i-й и j-й координатами
-		//TODO Проверить, все ли координаты вектора неотрицательны
+		//TODO Проверка двух векторов на равенство - сделан
+		//TODO Получить из данного вектора новый вектор с переставленными i-й и j-й координатами - Иванов
+		//TODO Проверить, все ли координаты вектора неотрицательны - сделан
 		//TODO Проверить, является ли вектор i-м базисным вектором (0<= i < dimension)
-		//TODO Проверить, является ли вектор нулевым
-		//TODO Создать вектор-константу (все координаты одинаковы)
+		//TODO Создать вектор-константу (все координаты одинаковы) - Бощенко
 		
-		//TODO Прибавить к i-й координате j-ю координату, умноженную на элемент поля (Суровкин Никита)
+		//TODO Прибавить к i-й координате j-ю координату, умноженную на элемент  поля (Суровкин Никита)
 		public VectorSpace<T> addCoordinate(int i, int j, T coefficient) {
 			ArrayList<T> arr = new ArrayList<T>(components);
 			arr.set(i, getAt(i).add(getAt(j).mult(coefficient)));
@@ -279,7 +289,7 @@ public boolean isZero() {
 
 		//TODO Дан массив A векторов одной фиксированной размерности и массив C элементов поля. 
 			//Размерности A и С совпадают. Найти линейную комбинацию векторов из A со скалярами из C.
-		//TODO Создать i-й базисный вектор (у которого на i-м месте стоит 1, а на остальных - нули)
+		//TODO Создать i-й базисный вектор (у которого на i-м месте стоит 1, а на остальных - нули)Памбухчян
 			
 		
 
